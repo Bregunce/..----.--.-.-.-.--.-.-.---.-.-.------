@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Imprecação</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0b0b0b;
+        color: #e6e6e6;
+        font-family: "Times New Roman", serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+      }
+
+      .container {
+        max-width: 600px;
+        padding: 40px;
+      }
+
+      .sigil {
+        font-size: 14px;
+        letter-spacing: 3px;
+        opacity: 0.6;
+        margin-bottom: 30px;
+      }
+
+      .text {
+        font-size: 20px;
+        line-height: 1.6;
+        margin-bottom: 40px;
+      }
+
+      .timer {
+        font-size: 28px;
+        letter-spacing: 2px;
+      }
+
+      .expired {
+        font-size: 22px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="bgm" loop>
+      <source src="DarkPianoSociopath.mp3" type="audio/mpeg" />
+    </audio>
+    <div class="container">
+      <div class="sigil">✶ CRÔNICAS DE AÇODOURADO ✶</div>
+
+      <div id="content">
+        <div class="text">
+          Aquilo que foi marcado não se desata.<br />
+          O curso já se adensa,<br />
+          e o Sempiterno não revoga o que foi consentido.
+        </div>
+
+        <div class="timer" id="countdown"></div>
+      </div>
+    </div>
+
+    <script>
+      const targetDate = new Date("2026-02-21T00:00:00").getTime();
+
+      const countdown = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          clearInterval(countdown);
+          document.getElementById("content").innerHTML = `
+        <div class="expired">
+          A passagem cessou.<br><br>
+          O que hesitou permaneceu.<br>
+          O que permaneceu foi reclamado.
+        </div>
+      `;
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+          `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      }, 1000);
+
+      document.body.addEventListener(
+        "click",
+        () => {
+          const audio = document.getElementById("bgm");
+          audio.volume = 0.3;
+          audio.play();
+        },
+        { once: true },
+      );
+    </script>
+  </body>
+</html>
